@@ -296,6 +296,24 @@ def render_manuscripts(manuscripts):
     return fragments
 
 
+def fix_source_link_display(ident, rendered):
+    """Render two archived Markdown legacy forms without false public targets."""
+    if ident == "TCA6.20-T-0199":
+        return re.sub(r'<a\s+href="−d">(.*?)</a>', r'[\1](−d)', rendered, flags=re.S)
+    if ident == "TCA6.20-T-1137":
+        references = {
+            "POST67_FORMATION_CORRELATION_ADMISSION.md", "ROUND68_REVIEW.md",
+            "POST68_UNIFORM_TAIL_ADMISSION.md", "round69_tail_certificate.py",
+        }
+        def render_reference(match):
+            filename, label = match.groups()
+            if filename not in references:
+                return match[0]
+            return f'{label} (<code>{escape(filename)}</code>)'
+        return re.sub(r'<a\s+href="([^"]+)">(.*?)</a>', render_reference, rendered, flags=re.S)
+    return rendered
+
+
 def page(path, alternate, lang, title, description, contents, structured, canonical=None, math=False):
     labels = TEXT[lang]
     other = "en" if lang == "zh" else "zh"
@@ -641,7 +659,7 @@ def build(artifacts, output):
         appendix = current_appendix
         converted = render_manuscripts(manuscripts)
         for ident, (_, combined) in manuscripts.items():
-            theorem_page(output, manifest, theorems[ident], lang, converted[ident], combined)
+            theorem_page(output, manifest, theorems[ident], lang, fix_source_link_display(ident, converted[ident]), combined)
             all_paths.append(theorem_path(lang, ident))
         all_paths.extend(render_catalogue(output, lang, manifest, appendix, aliases))
     fixed_dir = output / EDITION
