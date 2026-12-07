@@ -3,7 +3,7 @@
 function compatibleTex(tex) {
   // Display equivalents for KaTeX. The HTML DOM retains the source TeX for each transformation.
   let displayTex = tex
-    .replace(/\\big\\cap\b/g, "\\bigcap")
+    .replace(/\\big\\cap(?=[^A-Za-z]|$)/g, "\\bigcap")
     .replace(/\\begin\{psmallmatrix\}/g, "\\left(\\begin{smallmatrix}")
     .replace(/\\end\{psmallmatrix\}/g, "\\end{smallmatrix}\\right)");
   // Close the box around the displayed inequality before its equation tag.

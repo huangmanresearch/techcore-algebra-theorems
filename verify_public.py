@@ -23,6 +23,7 @@ DEFAULT_ORIGIN = "https://technocentrics.com"
 BOOK_DOI = "10.5281/zenodo.24926743"
 CONCEPT_DOI = "10.5281/zenodo.24926742"
 DOI_URL = f"https://doi.org/{BOOK_DOI}"
+CONCEPT_URL = f"https://doi.org/{CONCEPT_DOI}"
 TAG = "tca6.20-library-r1"
 PROGRAMME = "/jiben-core-unfolding"
 EDITION = f"{PROGRAMME}/editions/theorem-library/zenodo.24926743"
@@ -207,9 +208,12 @@ def check_theorem(page, origin, language, row):
         failures.append("no substantive article text")
     if title_text(row["title"][language]) not in title_text("".join(page.article_heading)):
         failures.append("the main heading does not include the archive title")
-    if DOI_URL not in resolved_links(page, origin + route, "a"):
+    links = resolved_links(page, origin + route, "a")
+    if DOI_URL not in links:
         failures.append("missing exact edition DOI link")
-    if alternate not in resolved_links(page, origin + route, "a"):
+    if CONCEPT_URL not in links:
+        failures.append("missing concept DOI link")
+    if alternate not in links:
         failures.append("missing readable link to the same theorem in the other language")
     canonical = [
         urljoin(origin + route, attrs["href"]) for tag, attrs in page.links
@@ -227,6 +231,8 @@ def check_theorem(page, origin, language, row):
     rendered = " ".join(page.text)
     if row["verification"][language] not in rendered:
         failures.append("verification category differs from Zenodo index")
+    if row["canonical_proof"]["sha256"] not in rendered or row["location"] not in rendered:
+        failures.append("missing published proof or archive locator")
     return failures
 
 
