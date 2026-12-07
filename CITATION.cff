@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Cite the Zenodo book edition and include the canonical theorem identifier for a particular result."
+type: dataset
+title: "TechCore Algebra Theorem Library"
+authors:
+  - family-names: Huang
+    given-names: Man
+    orcid: "https://orcid.org/0009-0003-3809-5105"
+version: "1.0"
+doi: 10.5281/zenodo.24926743
+date-released: 2026-12-07
+url: "https://zenodo.org/records/24926743"
+license: CC-BY-4.0
+repository-code: "https://github.com/huangmanresearch/techcore-algebra-theorems"
+preferred-citation:
+  type: book
+  title: "科技核代数定理库 / TechCore Algebra Theorem Library"
+  authors:
+    - family-names: Huang
+      given-names: Man
+      orcid: "https://orcid.org/0009-0003-3809-5105"
+  edition: "1.0 (TCA6 v6.20)"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24926743
+  url: "https://zenodo.org/records/24926743"
