@@ -1,4 +1,12 @@
-# 版次记录 · Edition history
+# Edition history · 版次记录
+
+## [TCA6 v6.28](https://doi.org/10.5281/zenodo.25796749) · 2026-12-30
+
+The Chinese archive indexes 1,275 entries, including 1,180 canonical theorem IDs, 87 independent study IDs and eight additions. The nine-volume bilingual proof pages retain their original edition identifiers.
+
+中文发行包收录 1,275 个条款入口，包括 1,180 个正典定理号、87 个独立研究号及 8 项增补。九卷双语证明页沿用原版编号。
+
+[Previous Zenodo edition](https://doi.org/10.5281/zenodo.25442081)
 
 ## 1.0 · TCA6 v6.20
 

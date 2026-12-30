@@ -1,31 +1,35 @@
-# 科技核代数定理库 · TechCore Algebra Theorem Library
+# TechCore Algebra Theorem Library · 科技核代数定理库
 
-Huang, Man · TCA6 v6.20 · 双语公开版 / Bilingual edition 1.0 · 2026-12-07
+**TCA6 v6.28** · Huang, Man / 黄漫 · 2026-12-30 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-[中文九卷及附录](theorems/zh/README.md) · [English volumes and appendix](theorems/en/README.md) · [Zenodo record](https://zenodo.org/records/24926743) · [中文在线阅读](https://technocentrics.com/jiben-core-unfolding/zh/theorems/) · [Read online in English](https://technocentrics.com/jiben-core-unfolding/en/theorems/)
+[Version DOI · 版本 DOI](https://doi.org/10.5281/zenodo.25796749) · [All versions · 全部版本](https://doi.org/10.5281/zenodo.24926742) · [Zenodo](https://zenodo.org/records/25796749)
 
-本库收录 **1,180 条**正典定理。中英文沿用相同的正典号，逐条给出前件、结论与完整证明。九卷按问题编排，附录登记开放事项、归并和资料。核证标记覆盖 135 条整条 Lean 核证、9 条修正版 Lean 核证和 1,036 条数学复核。
+The Chinese archive indexes 1,275 entries, including 1,180 canonical theorem IDs, 87 independent study IDs and eight additions. The nine-volume bilingual proof pages retain their original edition identifiers.
 
-The library contains **1,180 canonical theorems** with assumptions, statements, and full proofs in Chinese and English. Both languages use the same identifiers. The nine thematic volumes are accompanied by an appendix of open obligations, merged entries, and supporting materials. The library records 135 whole-theorem Lean checks, nine checks of revised statements, and 1,036 results with mathematical review.
+中文发行包收录 1,275 个条款入口，包括 1,180 个正典定理号、87 个独立研究号及 8 项增补。九卷双语证明页沿用原版编号。
 
-## 引用与勘误 · Citation and errata
+[English website](https://techcorealgebra.com/en/theorems/) · [中文网站](https://techcorealgebra.com/zh/theorems/)
 
-引用单条定理时，同时给出本版 DOI [10.5281/zenodo.24926743](https://doi.org/10.5281/zenodo.24926743) 和正典号，例如 `TCA6.20-T-0967`。全部版次使用概念 DOI [10.5281/zenodo.24926742](https://doi.org/10.5281/zenodo.24926742)。
+## Cite · 引用
 
-Cite a theorem by its canonical identifier and the version DOI above. The concept DOI leads to the edition series. [Citation metadata](CITATION.cff)
+Huang, M. (2026). *TechCore Algebra Theorem Library* (TCA6 v6.28). Zenodo. https://doi.org/10.5281/zenodo.25796749
 
-勘误请提交对应的版本 DOI、定理号、语言、段落和理由。正文修订通过原 Zenodo 系列发行新版，GitHub 标签与每个版本 DOI 一一对应。 [Report an erratum](https://github.com/huangmanresearch/techcore-algebra-theorems/issues/new?template=theorem-erratum.md) · [Edition history](CHANGELOG.md)
+Cite the edition consulted and include the relevant identifier or section. 引用时请注明实际使用的版本及条款、义项或章节。
 
-## 复建与校验 · Build and verify
+## Companion works · 配套文献
 
-The four files in [artifacts](artifacts/) match the Zenodo deposit byte for byte. The nine Markdown volumes and appendix in each language are also provided unpacked under [theorems](theorems/). The [machine index](artifacts/TCA6.20-theorem-index.json) records identifiers, families, axes, edition-specific provenance, and the SHA-256 digest of each language's entry. It preserves the public proof locators.
+[技本论概念正典 3.0.0](https://doi.org/10.5281/zenodo.25796729) · [技本·核展论共同理论纲领 CORE R24](https://doi.org/10.5281/zenodo.25796755)
 
-Requires Python 3.10 or later and Pandoc. Run from the checkout root.
+## Files · 发行文件
 
-```sh
-(cd artifacts && shasum -a 256 -c SHA256SUMS.txt)
-python3 build_site.py --artifacts artifacts --output site
-python3 -m http.server 8765 --directory site
-```
+[GitHub Release](https://github.com/huangmanresearch/techcore-algebra-theorems/releases/tag/tca6-v6.28) · [SHA-256](editions/tca6-v6.28/SHA256SUMS)
 
-Open the local reader at `http://localhost:8765/jiben-core-unfolding/en/theorems/` or `/jiben-core-unfolding/zh/theorems/`. Build and verification tools are included with the edition. See [licensing and attribution](LICENSE.md) for the publication and bundled dependencies.
+- [JBT-00001257_科技核代数定理库_v6.28_ZH.zip](editions/tca6-v6.28/JBT-00001257_科技核代数定理库_v6.28_ZH.zip)
+
+## History · 历史版本
+
+[Previous Zenodo edition · 上一公开版](https://doi.org/10.5281/zenodo.25442081) · [GitHub releases](https://github.com/huangmanresearch/techcore-algebra-theorems/releases) · [v6.20 repository snapshot · 原仓库快照](https://github.com/huangmanresearch/techcore-algebra-theorems/tree/10ca0a450e11243d6c6b7c556e8f94de8502ecfe)
+
+[中文九卷](theorems/zh/README.md) · [English volumes](theorems/en/README.md) · [v6.20 archives](artifacts/) · [Original build and verification instructions](https://github.com/huangmanresearch/techcore-algebra-theorems/blob/10ca0a450e11243d6c6b7c556e8f94de8502ecfe/README.md)
+
+The root build scripts and unpacked volumes reproduce v6.20. 根目录下的构建脚本和展开的九卷正文对应 v6.20。
