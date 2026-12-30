@@ -1,5 +1,7 @@
 # TechCore Algebra Theorem Library · 科技核代数定理库
 
+[Jiben Theory](https://github.com/huangmanresearch/jiben-theory) · [技本论总导航](https://github.com/huangmanresearch/jiben-theory/blob/main/README.zh-CN.md) · [Editions · 三库版本](https://github.com/huangmanresearch/jiben-theory/blob/main/RELEASES.md)
+
 **TCA6 v6.28** · Huang, Man / 黄漫 · 2026-12-30 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 [Version DOI · 版本 DOI](https://doi.org/10.5281/zenodo.25796749) · [All versions · 全部版本](https://doi.org/10.5281/zenodo.24926742) · [Zenodo](https://zenodo.org/records/25796749)
